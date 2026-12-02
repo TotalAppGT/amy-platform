@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, Sparkles } from "lucide-react";
 import Logo from "./Logo";
@@ -15,6 +15,15 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.06] glass">
@@ -45,17 +54,20 @@ export default function Navbar() {
         </div>
 
         <button
+          type="button"
           onClick={() => setOpen((v) => !v)}
           className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-cream sm:hidden"
-          aria-label="Abrir menú"
+          aria-label={open ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {open ? (
-        <div className="border-t border-white/10 bg-surface px-5 pb-6 pt-4 sm:hidden">
-          <nav className="flex flex-col gap-1">
+        <div id="mobile-navigation" className="border-t border-white/10 bg-surface px-5 pb-6 pt-4 sm:hidden">
+          <nav aria-label="Navegación principal móvil" className="flex flex-col gap-1">
             {links.map((l) => (
               <Link
                 key={l.href}

@@ -3,7 +3,7 @@ import Logo from "@/components/Logo";
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-screen place-items-center px-5">
+    <main id="contenido-principal" className="grid min-h-screen place-items-center px-5">
       <div className="text-center">
         <div className="flex justify-center"><Logo /></div>
         <p className="mt-10 text-[11px] uppercase tracking-[0.25em] text-muted">Error 404</p>

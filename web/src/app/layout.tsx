@@ -36,6 +36,7 @@ export default function RootLayout({
     <html lang="es" className={`${inter.variable} ${fraunces.variable}`}>
       <body className="min-h-screen antialiased">
         <AgeGate />
+        <a className="skip-link" href="#contenido-principal">Saltar al contenido</a>
         {children}
       </body>
     </html>

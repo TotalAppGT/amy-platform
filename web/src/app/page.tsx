@@ -299,7 +299,7 @@ export default function HomePage() {
   const featured = creators.slice(0, 4);
 
   return (
-    <main className="overflow-x-clip">
+    <main id="contenido-principal" className="overflow-x-clip">
       <Navbar />
 
       <section className="relative overflow-hidden pb-20 pt-12 sm:pt-16 lg:pb-24">

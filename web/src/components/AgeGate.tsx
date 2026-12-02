@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import Logo from "./Logo";
 
 export default function AgeGate() {
   const [open, setOpen] = useState(false);
+  const confirmRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const accepted = window.localStorage.getItem("amy_age_ok");
@@ -14,6 +15,7 @@ export default function AgeGate() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) confirmRef.current?.focus();
     return () => {
       document.body.style.overflow = "";
     };
@@ -22,7 +24,13 @@ export default function AgeGate() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center bg-ink/92 px-4 backdrop-blur-xl">
+    <div
+      className="fixed inset-0 z-[100] grid place-items-center bg-ink/92 px-4 backdrop-blur-xl"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="age-gate-title"
+      aria-describedby="age-gate-description"
+    >
       <div className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-white/10 bg-surface p-7 shadow-card sm:p-9">
         <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-rose/25 blur-3xl" />
         <Logo />
@@ -31,16 +39,18 @@ export default function AgeGate() {
           <ShieldCheck className="h-7 w-7" />
         </div>
 
-        <h2 className="mt-5 display text-3xl leading-tight">
+        <h2 id="age-gate-title" className="mt-5 display text-3xl leading-tight">
           Este sitio es solo para <span className="italic text-rose">mayores de 18</span>.
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-muted">
+        <p id="age-gate-description" className="mt-3 text-sm leading-relaxed text-muted">
           AMY contiene contenido para adultos producido por creadoras verificadas. Al entrar confirmas que eres mayor de
           edad y aceptas nuestros términos y política de privacidad.
         </p>
 
         <div className="mt-6 flex flex-col gap-2.5">
           <button
+            ref={confirmRef}
+            type="button"
             onClick={() => {
               window.localStorage.setItem("amy_age_ok", "1");
               setOpen(false);
